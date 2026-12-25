@@ -18,7 +18,7 @@
 
 ## Що потрібно
 
-- macOS 15 або новіша. Перевірено лише на macOS 27 з Apple Silicon.
+- macOS 15 або новіша. Перевірено на macOS 26 і 27 з Apple Silicon.
 - [Claude Code](https://code.claude.com/docs) з виконаним входом. Команда `claude` має бути в `PATH`, який задає `~/.zprofile`.
 
 Власного входу чи API-ключа застосунок не має: він викликає ваш Claude Code, тому переклади витрачають ваші ліміти.
