@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozvorot: англійські книги українською</title>
+<meta name="description" content="Застосунок для Mac: ліворуч сторінка англійської PDF-книги, праворуч її український переклад.">
+<meta property="og:title" content="Rozvorot">
+<meta property="og:description" content="Ліворуч сторінка англійської PDF-книги, праворуч її український переклад.">
+<meta property="og:image" content="https://byhaskell.github.io/rozvorot/app.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%232347b5'/><path d='M4 7h24v18H4z' fill='%23fff'/><path d='M14 4h4v24l-2-3-2 3z' fill='%23ffd23f'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <strong>Rozvorot</strong>
+    <a href="https://github.com/byhaskell/rozvorot">Код на GitHub</a>
+  </nav>
+  <h1><span lang="en">The original on the left,</span> <span>переклад праворуч.</span></h1>
+  <div class="intro">
+    <p lang="en">Rozvorot, Ukrainian for a two-page spread, is a Mac app for reading English PDF books in Ukrainian.</p>
+    <div>
+      <p>Rozvorot: застосунок для Mac, у якому англійські PDF‑книги читають українською.</p>
+      <p class="get"><a class="button" href="https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip">Завантажити для Mac</a>
+      <small>Безкоштовно. Apple Silicon, macOS 15 або новіша, потрібен Claude Code.</small></p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="spread sample" aria-label="Приклад: спробуйте перекласти сторінку">
+    <div lang="en">
+      <p>It is desirable to guard against the possibility of exaggerated ideas that might arise as to the powers of the Analytical Engine. In considering any new subject, there is frequently a tendency, first, to <em>overrate</em> what we find to be already interesting or remarkable; and, secondly, by a sort of natural reaction, to <em>undervalue</em> the true state of the case, when we do discover that our notions have surpassed those that were really tenable.</p>
+      <p>The Analytical Engine has no pretensions whatever to <em>originate</em> anything. It can do whatever we <em>know how to order it</em> to perform. It can <em>follow</em> analysis; but it has no power of <em>anticipating</em> any analytical relations or truths. Its province is to assist us in making <em>available</em> what we are already acquainted with.</p>
+      <footer>Ada Lovelace, notes on the Analytical Engine, 1843</footer>
+    </div>
+    <div id="page">
+      <div id="translation">
+        <p>Варто застерегти від перебільшених уявлень, які можуть виникнути про можливості аналітичної машини (Analytical Engine). Розглядаючи щось нове, ми часто схильні спершу <em>переоцінювати</em> те, що вже здається нам цікавим чи вартим уваги, а потім, у природній протидії, <em>недооцінювати</em> справжній стан речей, коли виявляємо, що наші уявлення вийшли за межі обґрунтованого.</p>
+        <p>Аналітична машина анітрохи не претендує на те, щоб щось <em>створювати</em>. Вона може зробити все, що ми <em>знаємо, як їй наказати</em>. Вона здатна <em>виконувати</em> аналіз, але не може <em>передбачати</em> жодних аналітичних залежностей чи істин. Її справа: допомагати нам <em>користуватися</em> тим, що ми вже знаємо.</p>
+        <footer>Ада Лавлейс, нотатки про аналітичну машину, 1843</footer>
+      </div>
+    </div>
+  </section>
+
+  <figure>
+    <img src="app.png" width="2560" height="1656" alt="Вікно Rozvorot: список книг, сторінка оригіналу та її переклад поруч">
+  </figure>
+
+  <section class="spread">
+    <div lang="en">
+      <h2>Claude runs only when you ask</h2>
+      <p>One click translates one page. Scrolling, adding books and opening the app never touch your Claude limits.</p>
+    </div>
+    <div>
+      <h2>Claude працює лише на ваше прохання</h2>
+      <p>Одне натискання перекладає одну сторінку. Гортання, додавання книг і запуск застосунку ваших лімітів не витрачають.</p>
+    </div>
+  </section>
+  <section class="spread">
+    <div lang="en">
+      <h2>Finished pages stay with you</h2>
+      <p>Each translation is saved on your Mac. You can see how far every book has come, and it opens where you left off.</p>
+    </div>
+    <div>
+      <h2>Перекладене лишається у вас</h2>
+      <p>Кожен переклад зберігається на вашому Mac. Видно, скільки сторінок книги вже готово, а відкривається вона там, де ви зупинилися.</p>
+    </div>
+  </section>
+  <section class="spread">
+    <div lang="en">
+      <h2>The page keeps its shape</h2>
+      <p>Headings, lists, code and tables carry over, and figures get translated captions. A sentence broken between pages is translated whole, where it begins.</p>
+    </div>
+    <div>
+      <h2>Сторінка зберігає будову</h2>
+      <p>Заголовки, списки, код і таблиці лишаються на місці, рисунки мають перекладені підписи. Речення, розірване між сторінками, перекладається цілим там, де починається.</p>
+    </div>
+  </section>
+  <section class="spread">
+    <div lang="en">
+      <h2>What Claude sees</h2>
+      <p>The page you translate, the text of the two pages beside it and your list of terms. It has no access to your files.</p>
+    </div>
+    <div>
+      <h2>Що бачить Claude</h2>
+      <p>Сторінку, яку ви перекладаєте, текст двох сусідніх і ваш список термінів. Доступу до ваших файлів він не має.</p>
+    </div>
+  </section>
+
+  <section class="spread install">
+    <div lang="en">
+      <h2>Install</h2>
+      <ol>
+        <li>Install <a href="https://code.claude.com/docs">Claude Code</a> and sign in. Translations count towards your own Claude plan.</li>
+        <li>Download Rozvorot, unzip it and move it to Applications.</li>
+        <li>Open it. macOS will block the first launch, because Apple has not notarised the app. If you trust it, choose Open Anyway in System Settings, Privacy &amp; Security.</li>
+      </ol>
+      <p>Prefer to build it yourself? <a href="https://github.com/byhaskell/rozvorot#readme">The README</a> has the one command you need.</p>
+    </div>
+    <div>
+      <h2>Встановлення</h2>
+      <ol>
+        <li>Встановіть <a href="https://code.claude.com/docs">Claude Code</a> і увійдіть. Переклади витрачають ліміти вашого плану Claude.</li>
+        <li>Завантажте Rozvorot, розпакуйте й перенесіть до «Програм».</li>
+        <li>Відкрийте його. Перший запуск macOS заблокує, бо Apple застосунок не перевіряла. Якщо довіряєте йому, натисніть «Все одно відкрити» в Системних параметрах, розділ «Приватність і безпека».</li>
+      </ol>
+      <p>Хочете зібрати самі? Потрібна команда є в <a href="https://github.com/byhaskell/rozvorot#readme">README</a>.</p>
+      <p><a class="button" href="https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip">Завантажити для Mac</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <p>Відкритий код, ліцензія MIT. Проєкт не пов'язаний з Anthropic.</p>
+</footer>
+<script src="demo.js"></script>
+</body>
+</html>

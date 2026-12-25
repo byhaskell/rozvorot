@@ -4,14 +4,9 @@
 
 *A macOS reader for PDF books: the original page on the left, its Ukrainian translation on the right. Pages are translated one at a time, on request, through your local Claude Code.*
 
-```
-┌ Книги ────────┬──────── ‹ [ 20 ] / 613 › ──────── A− A+ ┐
-│ Моя книга     │  Оригінал, с. 19    Переклад            │
-│ 5 / 613       │                                         │
-│               │  Оригінал, с. 20    [ Перекласти ]      │
-│ Додати PDF    │                                         │
-└───────────────┴─────────────────────────────────────────┘
-```
+**[Завантажити для Mac](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip)** (Apple Silicon) або [подивитися сторінку застосунку](https://byhaskell.github.io/rozvorot/)
+
+![Вікно Rozvorot: оригінал і переклад поруч](site/app.png)
 
 ## Можливості
 
@@ -24,12 +19,18 @@
 ## Що потрібно
 
 - macOS 15 або новіша. Перевірено лише на macOS 27 з Apple Silicon.
-- Command Line Tools: `xcode-select --install`. Повний Xcode не потрібен.
 - [Claude Code](https://code.claude.com/docs) з виконаним входом. Команда `claude` має бути в `PATH`, який задає `~/.zprofile`.
 
 Власного входу чи API-ключа застосунок не має: він викликає ваш Claude Code, тому переклади витрачають ваші ліміти.
 
 ## Встановлення
+
+1. [Завантажте Rozvorot.zip](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip), розпакуйте й перенесіть застосунок до «Програм». Файл зібрано для Apple Silicon.
+2. Відкрийте його. Перший запуск macOS заблокує, бо Apple застосунок не перевіряла. Якщо довіряєте йому, натисніть «Все одно відкрити» в Системних параметрах, розділ «Приватність і безпека».
+
+### Зібрати самостійно
+
+Потрібні Command Line Tools (`xcode-select --install`), повний Xcode не потрібен.
 
 ```sh
 git clone https://github.com/byhaskell/rozvorot.git
