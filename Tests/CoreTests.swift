@@ -6,6 +6,7 @@ import PDFKit
     libraryKeepsBooks()
     libraryKeepsTranslations()
     libraryRejectsUnreadablePDF()
+    libraryRemovesBook()
     readerReadsPages()
     readerRotatesPages()
     parsesClaudeOutput()
@@ -67,6 +68,22 @@ import PDFKit
     check(errorText { _ = try library.add(pdf: broken) }?.contains("Не вдалося відкрити") == true, "пошкоджений PDF: помилка")
     check(errorText { _ = try library.add(pdf: locked) }?.contains("пароль") == true, "PDF з паролем: помилка")
     check(try! library.books().isEmpty, "невдале додавання не лишає книги")
+  }
+
+  static func libraryRemovesBook() {
+    let folder = temporaryFolder(), root = folder.appendingPathComponent("library")
+    let source = folder.appendingPathComponent("a.pdf")
+    makePDF(source, pages: ["1"])
+    var trashed: [URL] = []
+    let library = Library(root: root, trash: { trashed.append($0); try FileManager.default.removeItem(at: $0) })
+    let removed = try! library.add(pdf: source), kept = try! library.add(pdf: source)
+    try! library.remove(removed.id)
+    check(try! library.books().map { $0.id } == [kept.id], "видалено лише обрану книгу")
+    check(trashed.map(\.lastPathComponent) == [removed.id], "книга йде в Кошик цілою папкою", "\(trashed)")
+
+    let failing = Library(root: root, trash: { _ in throw AppError(message: "немає доступу") })
+    check(errorText { try failing.remove(kept.id) } == "немає доступу", "помилка видалення")
+    check(try! failing.books().count == 1, "після помилки книга лишається")
   }
 
   static func readerReadsPages() {

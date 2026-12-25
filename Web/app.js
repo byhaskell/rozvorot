@@ -24,7 +24,8 @@ async function showBooks() {
     const button = element('button', { onclick: () => openBook(item) }, item.title,
       element('span', { className: 'count' }, `${item.translated} / ${item.pageCount}`))
     if (item.id === book?.id) button.setAttribute('aria-current', 'true')
-    return element('li', {}, button)
+    const remove = element('button', { className: 'remove', ariaLabel: `Видалити «${item.title}»`, title: 'Видалити книгу', onclick: () => confirmRemoval(item) }, '×')
+    return element('li', {}, button, remove)
   }))
 }
 
@@ -52,6 +53,26 @@ async function openBook({ id }) {
   } catch (error) {
     $('#library-error').textContent = message(error)
   }
+}
+
+function confirmRemoval({ id, title }) {
+  ask(`Видалити «${title}» разом із перекладами? Папка книги переміститься в Кошик.`, 'Видалити', async () => {
+    $('#library-error').textContent = ''
+    try {
+      await call('remove', { book: id })
+      if (book?.id === id) closeBook()
+      await showBooks()
+    } catch (error) {
+      $('#library-error').textContent = message(error)
+    }
+  })
+}
+
+function closeBook() {
+  clearTimeout(saveTimer)
+  book = null
+  $('header').hidden = true
+  pages.replaceChildren(element('p', { className: 'hint' }, 'Оберіть книгу зліва або додайте PDF.'))
 }
 
 // Сторінки
@@ -112,14 +133,14 @@ function addCrop(figure, page) {
 async function translate(page) {
   const { id, translations } = book
   const key = `${id}/${page}`
-  const update = () => book.id === id && keepPosition(() => fillTranslation(row(page), page))
+  const update = () => book?.id === id && keepPosition(() => fillTranslation(row(page), page))
   jobs.set(key, { pending: true })
   update()
   try {
     const html = await call('translate', { book: id, page })
     jobs.delete(key)
     // Книгу могли закрити й відкрити знову: тоді translations вже інший об'єкт
-    if (html) (book.id === id ? book.translations : translations)[page] = html
+    if (html) (book?.id === id ? book.translations : translations)[page] = html
   } catch (error) {
     jobs.set(key, { error: message(error) })
   }
@@ -130,10 +151,15 @@ async function translate(page) {
 const stop = page => call('stop', { book: book.id, page })
 
 function confirmRepeat(page) {
+  ask(`Перекласти сторінку ${page} ще раз? Це витратить ліміт Claude, а новий переклад замінить поточний.`, 'Перекласти ще раз', () => translate(page))
+}
+
+function ask(question, action, run) {
   const dialog = $('dialog')
-  $('#question').textContent = `Перекласти сторінку ${page} ще раз? Це витратить ліміт Claude, а новий переклад замінить поточний.`
+  $('#question').textContent = question
+  $('dialog .primary').textContent = action
   dialog.returnValue = ''
-  dialog.onclose = () => dialog.returnValue === 'ok' && translate(page)
+  dialog.onclose = () => dialog.returnValue === 'ok' && run()
   dialog.showModal()
 }
 
@@ -205,5 +231,6 @@ $('#page').onchange = event => {
 pages.onscroll = () => book && pages.clientWidth === layoutWidth && rememberPosition()
 new ResizeObserver(restoreScaledPosition).observe(pages)
 
+closeBook()
 setSize(size())
 showBooks().catch(error => { $('#library-error').textContent = message(error) })

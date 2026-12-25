@@ -3,7 +3,7 @@ import WebKit
 
 @main struct WindowTests {
   static let folder = temporaryFolder()
-  static let library = Library(root: folder.appendingPathComponent("library"))
+  static let library = Library(root: folder.appendingPathComponent("library"), trash: { try FileManager.default.removeItem(at: $0) })
   static let log = folder.appendingPathComponent("log")
   static let web = URL(fileURLWithPath: FileManager.default.currentDirectoryPath + "/build/Web")
   static var reader: ReaderWindow!
@@ -39,6 +39,7 @@ import WebKit
     fontSizeChanges()
     bookReopensWhereLeft()
     snapshots()
+    bookIsRemoved(first, second)
     reader.translator.stopAll()
     finish()
   }
@@ -56,7 +57,7 @@ import WebKit
     reader.openLink = { opened.append($0) }
     reader.window.setFrame(CGRect(x: -5000, y: 0, width: 1280, height: 820), display: true)
     reader.window.orderFrontRegardless()
-    check(wait("document.querySelectorAll('#books button').length == 2"), "список книг показано")
+    check(wait("document.querySelectorAll('#books li').length == \((try? library.books().count) ?? -1)"), "список книг показано")
   }
 
   @discardableResult static func js(_ code: String) -> Any? {
@@ -258,6 +259,39 @@ import WebKit
     check(wait("document.querySelector('#page').value == 20"), "книга відкривається на останній сторінці")
     check(text(20).contains("Переклад"), "переклад лишається після перезапуску")
     check(js("return document.documentElement.style.cssText") as? String == size, "розмір шрифту зберігається", size ?? "")
+  }
+
+  static func clickRemove(_ title: String) {
+    js("[...document.querySelectorAll('#books .remove')].find(b => b.ariaLabel == 'Видалити «\(title)»').click()")
+  }
+
+  static func bookIsRemoved(_ first: String, _ second: String) {
+    openBook("Перша")
+    clickRemove("Перша")
+    check(js("return document.querySelector('dialog').open && document.querySelector('#question').textContent.includes('Перша')") as? Bool == true, "видалення просить підтвердження")
+    js("document.querySelector('dialog button[value=cancel]').click()")
+    pause(0.2)
+    check(try! library.books().count == 2, "скасування не видаляє книгу")
+
+    let before = lines(log).count
+    click(6, "Перекласти")
+    check(wait("\(row(6)).innerText.includes('Перекладаю…')"), "переклад перед видаленням запущено")
+    pause(0.3)
+    clickRemove("Перша")
+    js("document.querySelector('dialog button[value=ok]').click()")
+    check(wait("document.querySelectorAll('#books li').length == 1"), "книга зникає зі списку")
+    check(wait("!document.querySelector('.row') && document.querySelector('header').hidden && document.querySelector('.hint')"), "видалену книгу закрито")
+    pause(0.5)
+    check(try! library.books().map(\.id) == [second], "видалено лише обрану книгу з диска")
+    check(!FileManager.default.fileExists(atPath: library.pdf(first).deletingLastPathComponent().path), "папка видаленої книги не з'являється знову")
+    check(reader.translator.running.isEmpty, "переклад видаленої книги зупинено")
+    check(lines(log).count == before + 1, "видалення не запускає Claude")
+    check(js("return document.querySelector('#library-error').textContent") as? String == "", "видалення без помилок", js("return document.querySelector('#library-error').textContent") as? String ?? "")
+
+    openBook("Друга")
+    clickRemove("Друга")
+    js("document.querySelector('dialog button[value=ok]').click()")
+    check(wait("document.querySelectorAll('#books li').length == 0"), "можна видалити останню книгу")
   }
 
   static func snapshots() {

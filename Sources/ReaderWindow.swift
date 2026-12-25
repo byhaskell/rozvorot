@@ -64,6 +64,11 @@ extension ReaderWindow: WKScriptMessageHandlerWithReply {
       case "stop":
         translator.stop("\(book)/\(page)")
         reply(NSNull(), nil)
+      case "remove":
+        try library.remove(book)
+        translator.stopAll(prefix: "\(book)/")
+        readers[book] = nil
+        reply(NSNull(), nil)
       case "setLastPage":
         try library.setLastPage(page, book: book)
         reply(NSNull(), nil)

@@ -12,7 +12,7 @@ struct TranslationRequest {
 
 final class Translator {
   private let claude: String
-  private var running: [String: Process] = [:]
+  private(set) var running: [String: Process] = [:]
 
   init(claude: String = "claude") { self.claude = claude }
 
@@ -56,7 +56,7 @@ final class Translator {
 
   func stop(_ key: String) { running.removeValue(forKey: key)?.terminate() }
 
-  func stopAll() { running.keys.forEach(stop) }
+  func stopAll(prefix: String = "") { running.keys.filter { $0.hasPrefix(prefix) }.forEach(stop) }
 
   private var arguments: [String] {
     ["-p", "--safe-mode", "--no-session-persistence", "--strict-mcp-config", "--tools", "", "--model", model,

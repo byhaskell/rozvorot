@@ -30,8 +30,12 @@ button.quiet:hover { background: none; color: var(--red); }
 aside { padding: 1.25rem 1rem; border-right: 1px solid var(--rule); overflow-y: auto; }
 aside h1 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.45rem; text-align: left; }
 #books { margin: 0 0 1rem; padding: 0; list-style: none; }
-#books li { margin: 0 0 .25rem; }
-#books button { width: 100%; border-color: transparent; text-align: left; overflow-wrap: anywhere; }
+#books li { position: relative; margin: 0 0 .25rem; }
+#books button { border-color: transparent; }
+#books button:not(.remove) { width: 100%; padding-right: 2rem; text-align: left; overflow-wrap: anywhere; }
+#books .remove { position: absolute; top: .25rem; right: .25rem; padding: 0 .45rem; color: var(--muted); opacity: 0; }
+#books li:hover .remove, #books [aria-current] + .remove, #books .remove:focus-visible { opacity: 1; }
+#books .remove:hover { color: var(--red); }
 #books [aria-current] { background: var(--code); }
 .count { display: block; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
 

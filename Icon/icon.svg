@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a63de"/><stop offset="1" stop-color="#1b3c9e"/></linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#fcfdff"/><stop offset="1" stop-color="#bccaea"/></linearGradient>
+    <linearGradient id="right" x1="1" y1="0" x2="0" y2="0"><stop offset=".6" stop-color="#fcfdff"/><stop offset="1" stop-color="#bccaea"/></linearGradient>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#cloth)"/>
+  <path d="M190 334Q350 262 512 330Q674 262 834 334V746Q674 690 512 752Q350 690 190 746Z" fill="#142d7a"/>
+  <path d="M212 312Q362 244 512 316V728Q362 664 212 716Z" fill="url(#left)"/>
+  <path d="M812 312Q662 244 512 316V728Q662 664 812 716Z" fill="url(#right)"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#8e9cc4" stroke-width="14"><path d="M264 382Q358 346 446 374"/><path d="M264 446Q358 410 446 438"/><path d="M264 510Q358 474 446 502"/><path d="M264 574Q358 538 446 566"/><path d="M264 638Q330 612 384 620"/></g>
+    <g stroke="#2347b5" stroke-width="30"><path d="M760 390Q666 354 578 382"/><path d="M760 474Q666 438 578 466"/><path d="M760 558Q666 522 578 550"/><path d="M690 622Q636 612 578 634"/></g>
+  </g>
+  <path d="M486 296Q500 300 512 306Q524 300 538 296V838L512 806L486 838Z" fill="#ffd23f"/>
+</svg>

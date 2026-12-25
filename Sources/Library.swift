@@ -14,9 +14,13 @@ struct AppError: LocalizedError {
 
 final class Library {
   private let root: URL
+  private let trash: (URL) throws -> Void
   private let files = FileManager.default
 
-  init(root: URL) { self.root = root }
+  init(root: URL, trash: @escaping (URL) throws -> Void = { try FileManager.default.trashItem(at: $0, resultingItemURL: nil) }) {
+    self.root = root
+    self.trash = trash
+  }
 
   func books() throws -> [Book] {
     guard files.fileExists(atPath: root.path) else { return [] }
@@ -36,6 +40,8 @@ final class Library {
     try write(book)
     return book
   }
+
+  func remove(_ id: String) throws { try trash(folder(id)) }
 
   func pdf(_ id: String) -> URL { folder(id).appendingPathComponent("book.pdf") }
 
