@@ -1,0 +1,70 @@
+html { --size: 1.125rem; }
+
+body {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  height: 100vh;
+  max-width: none;
+  padding: 0;
+  overflow: hidden;
+}
+
+button, input, .hint, .error, .status, .number, .count, #books, header, dialog { font: 1rem/1.4 -apple-system, sans-serif; }
+
+button {
+  padding: .35rem .8rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+}
+button:hover { background: var(--code); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+button.primary { border-color: var(--red); background: var(--red); color: var(--paper); }
+button.quiet { border-color: transparent; padding-left: 0; color: var(--muted); font-size: .85rem; }
+button.quiet:hover { background: none; color: var(--red); }
+
+.error { color: var(--red); overflow-wrap: anywhere; }
+.hint { padding: 3rem; color: var(--muted); }
+
+aside { padding: 1.25rem 1rem; border-right: 1px solid var(--rule); overflow-y: auto; }
+aside h1 { margin: 0 0 1rem; padding: 0; border: 0; font-size: 1.45rem; text-align: left; }
+#books { margin: 0 0 1rem; padding: 0; list-style: none; }
+#books li { margin: 0 0 .25rem; }
+#books button { width: 100%; border-color: transparent; text-align: left; overflow-wrap: anywhere; }
+#books [aria-current] { background: var(--code); }
+.count { display: block; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+header { display: flex; justify-content: space-between; padding: .5rem 1.5rem; border-bottom: 1px solid var(--rule); }
+header[hidden] { display: none; }
+header button { min-width: 2.4rem; }
+#page { width: 3.5rem; padding: .3rem; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); text-align: right; }
+
+/* Позицію читання утримує app.js: власний механізм WebKit не бачить видимий рядок, що росте */
+#pages { position: relative; flex: 1; overflow-y: auto; overflow-anchor: none; outline: none; }
+/* Запас унизу, щоб і остання сторінка могла стати вгорі вікна */
+#pages:has(.row) { padding-bottom: 60vh; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 1.5rem; border-bottom: 1px solid var(--rule); }
+.original { position: relative; min-width: 0; }
+.original img { display: block; width: 100%; }
+.number { margin-bottom: .4rem; color: var(--muted); font-size: .85rem; }
+
+.translation { min-width: 0; padding-top: 1.6rem; font-size: var(--size); }
+.translation h2 { font-size: 1.7em; }
+.translation h3 { font-size: 1.3em; }
+.translation h4 { font-size: 1.1em; }
+.translation article > :first-child { margin-top: 0; }
+.translation table { display: block; overflow-x: auto; }
+.empty { color: var(--muted); }
+.actions { position: sticky; top: 1.5rem; }
+article + .actions { position: static; }
+.status { display: flex; align-items: center; gap: 1rem; margin: 0; }
+
+.crop { position: relative; max-width: 100%; overflow: hidden; background: #fff; }
+.crop img { position: absolute; max-width: none; }
+
+dialog { max-width: 26rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .35); }
+dialog form { text-align: right; }
+dialog p { text-align: left; }

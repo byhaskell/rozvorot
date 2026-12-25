@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src app:; style-src app:; img-src app:">
+<title>Rozvorot</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<aside>
+  <h1>Книги</h1>
+  <ul id="books"></ul>
+  <button id="add">Додати PDF</button>
+  <p id="library-error" class="error" role="alert"></p>
+</aside>
+<main>
+  <header hidden>
+    <div class="pager">
+      <button id="previous" aria-label="Попередня сторінка">‹</button>
+      <input id="page" inputmode="numeric" aria-label="Номер сторінки"> <span>/ <span id="total"></span></span>
+      <button id="next" aria-label="Наступна сторінка">›</button>
+    </div>
+    <div class="size">
+      <button id="smaller" aria-label="Зменшити шрифт">A−</button>
+      <button id="larger" aria-label="Збільшити шрифт">A+</button>
+    </div>
+  </header>
+  <div id="pages" tabindex="-1"><p class="hint">Оберіть книгу зліва або додайте PDF.</p></div>
+</main>
+<dialog>
+  <form method="dialog">
+    <p id="question"></p>
+    <button value="cancel">Скасувати</button>
+    <button value="ok" class="primary">Перекласти ще раз</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
