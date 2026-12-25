@@ -1,0 +1,40 @@
+name: Реліз
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Коміт тега є в main
+        run: |
+          status=$(gh api "repos/$GITHUB_REPOSITORY/compare/main...$GITHUB_SHA" --jq .status)
+          [[ $status == identical || $status == behind ]] || { echo "::error::Коміта немає в main ($status)"; exit 1; }
+      - name: Тег збігається з останньою версією в CHANGELOG.md
+        run: |
+          version=$(awk '/^## /{print $2; exit}' CHANGELOG.md)
+          [[ $GITHUB_REF_NAME == "v$version" ]] || { echo "::error::Тег $GITHUB_REF_NAME, а в CHANGELOG.md $version"; exit 1; }
+      - run: ./test.sh
+      - run: ./dmg.sh
+      - name: Контрольні суми
+        working-directory: build
+        run: shasum -a 256 *.dmg > SHA256SUMS.txt
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: build/*.dmg
+      - name: Публікація
+        run: |
+          awk '/^## /{n++; next} n == 1' CHANGELOG.md > build/notes.md
+          gh release create "$GITHUB_REF_NAME" build/*.dmg build/SHA256SUMS.txt --verify-tag --title "Rozvorot ${GITHUB_REF_NAME#v}" --notes-file build/notes.md

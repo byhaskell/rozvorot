@@ -67,6 +67,15 @@ open build
 ./test.sh window   # вікно читання
 ```
 
+Щоб випустити нову версію, додайте її розділ угорі `CHANGELOG.md`, відправте зміни в `main` і створіть тег:
+
+```sh
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+GitHub Actions прожене тести, збере обидва DMG та опублікує реліз. Перевірити, що файл зібрано саме з цього коду: `gh attestation verify Rozvorot-mac-arm64.dmg --repo byhaskell/rozvorot`.
+
 Тести використовують підставну команду замість `claude` і лімітів не витрачають. Модель та інструкцію для перекладу задано в `Sources/Prompt.swift`.
 
 ## Обмеження
