@@ -12,7 +12,7 @@ import WebKit
   static func main() {
     setenv("FAKE_LOG", log.path, 1)
     NSApplication.shared.setActivationPolicy(.accessory)
-    let special = [5: "FAIL", 6: "SLOW", 7: "WAIT LONG", 9: "FAIL", 14: "WAIT LONG", 22: "WAIT"]
+    let special = [5: "WAIT FAIL", 6: "SLOW", 7: "WAIT LONG", 9: "FAIL", 14: "WAIT LONG", 20: "WAIT", 22: "WAIT"]
     let first = addBook("Перша", pages: (1...40).map { "Page \($0) \(special[$0] ?? "")" })
     let second = addBook("Друга", pages: (1...10).map { "Other \($0)" })
     try! library.save("<p>Старий переклад</p>", book: first, page: 9)
@@ -79,6 +79,14 @@ import WebKit
     return false
   }
 
+  static func finishTranslation() {
+    let go = log.appendingPathExtension("go")
+    FileManager.default.createFile(atPath: go.path, contents: nil)
+    let deadline = Date(timeIntervalSinceNow: 10)
+    while !reader.translator.running.isEmpty && Date() < deadline { pause(0.02) }
+    try! FileManager.default.removeItem(at: go)
+  }
+
   static func row(_ page: Int) -> String { "document.querySelector('.row[data-page=\"\(page)\"]')" }
   static func text(_ page: Int) -> String { js("return \(row(page)).querySelector('.translation').innerText") as? String ?? "" }
   static func click(_ page: Int, _ label: String) {
@@ -120,6 +128,7 @@ import WebKit
     let before = count("Перша")
     click(20, "Перекласти")
     check(text(20).contains("Перекладаю…"), "видно, що сторінка перекладається", text(20))
+    finishTranslation()
     check(wait("\(row(20)).innerText.includes('Переклад') && !\(row(20)).innerText.includes('Перекладаю')"), "переклад показано", text(20))
     check(before == "4 / 40" && wait("document.querySelector('#books [aria-current] .count').textContent == '5 / 40'"), "рахунок оновлено", "\(before) → \(count("Перша"))")
     check(lines(log).count == 1, "одне натискання — один запуск", "\(lines(log).count)")
@@ -129,6 +138,7 @@ import WebKit
     let button = "\(row(5)).querySelector('button').getBoundingClientRect().toJSON()"
     click(5, "Перекласти")
     let stop = js("return \(button)") as? [String: Double] ?? [:]
+    finishTranslation()
     check(wait("\(row(5)).innerText.includes('Usage limit reached')"), "помилку показано", text(5))
     let start = js("return \(button)") as? [String: Double] ?? [:]
     let apart = stop["right"]! <= start["left"]! || start["right"]! <= stop["left"]! || stop["bottom"]! <= start["top"]! || start["bottom"]! <= stop["top"]!
@@ -165,6 +175,7 @@ import WebKit
     js("document.querySelector('#pages').scrollTop += 100")
     let height = js("return \(row(7)).offsetHeight") as? Double ?? 0
     let before = js("return \(top)") as? Double ?? 0
+    finishTranslation()
     check(wait("\(row(7)).innerText.includes('Довгий переклад')"), "довгий переклад вище показано")
     check(js("return \(row(7)).offsetHeight") as? Double ?? 0 > height + 500, "рядок вище виріс")
     let after = js("return \(top)") as? Double ?? 999
@@ -177,6 +188,7 @@ import WebKit
     go(15)
     js("document.querySelector('#pages').scrollTop -= 60")
     let before = js("return \(top)") as? Double ?? 0
+    finishTranslation()
     check(wait("\(row(14)).innerText.includes('Довгий переклад')"), "переклад сусідньої сторінки показано")
     pause(0.3)
     let after = js("return \(top)") as? Double ?? 999
@@ -188,6 +200,7 @@ import WebKit
     reader.webView.reload()
     pause(0.5)
     check(js("return \(row(22))?.innerText.includes('Перекладаю…')") as? Bool == true, "перезавантаження не губить запущений переклад")
+    finishTranslation()
     check(wait("\(row(22))?.querySelector('article')"), "переклад завершився після спроби перезавантаження")
   }
 
@@ -206,7 +219,8 @@ import WebKit
     openBook("Перша")
     check(text(7).contains("Перекладаю…"), "стан перекладу переживає перемикання книг")
     openBook("Друга")
-    pause(1.8)
+    finishTranslation()
+    pause(0.3)
     check(!text(7).contains("Довгий"), "результат не з'явився в чужій книзі")
     check(try! library.translatedCount(second) == 0 && library.translations(first)[7]?.contains("Довгий") == true, "результат збережено у своїй книзі")
     openBook("Перша")
