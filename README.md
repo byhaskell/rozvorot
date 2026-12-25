@@ -4,7 +4,7 @@
 
 *A macOS reader for PDF books: the original page on the left, its Ukrainian translation on the right. Pages are translated one at a time, on request, through your local Claude Code.*
 
-**[Завантажити для Mac](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip)** (Apple Silicon) або [подивитися сторінку застосунку](https://byhaskell.github.io/rozvorot/)
+**[Завантажити для Apple Silicon](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot-mac-arm64.dmg)** або [для Mac з Intel](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot-mac-x64.dmg). [Сторінка застосунку](https://byhaskell.github.io/rozvorot/)
 
 ![Вікно Rozvorot: оригінал і переклад поруч](site/app.png)
 
@@ -25,7 +25,7 @@
 
 ## Встановлення
 
-1. [Завантажте Rozvorot.zip](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot.zip), розпакуйте й перенесіть застосунок до «Програм». Файл зібрано для Apple Silicon.
+1. Завантажте файл для [Apple Silicon](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot-mac-arm64.dmg) або [Intel](https://github.com/byhaskell/rozvorot/releases/latest/download/Rozvorot-mac-x64.dmg), відкрийте його й перетягніть застосунок у «Програми».
 2. Відкрийте його. Перший запуск macOS заблокує, бо Apple застосунок не перевіряла. Якщо довіряєте йому, натисніть «Все одно відкрити» в Системних параметрах, розділ «Приватність і безпека».
 
 ### Зібрати самостійно
@@ -61,6 +61,7 @@ open build
 ## Розробка
 
 ```sh
+./dmg.sh           # DMG для Apple Silicon та Intel у build/
 ./test.sh          # усі тести
 ./test.sh core     # бібліотека, PDF, запуск Claude Code
 ./test.sh window   # вікно читання

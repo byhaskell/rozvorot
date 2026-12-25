@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Збирає build/Rozvorot.app
+# ./build.sh [arm64|x86_64]: збирає build/Rozvorot.app, типово для цього Mac
 set -e
 cd "${0:h}"
 contents="build/Rozvorot.app/Contents"
@@ -19,6 +19,6 @@ cat > $contents/Info.plist <<'PLIST'
 <key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 PLIST
-swiftc -swift-version 5 -O -parse-as-library -target $(uname -m)-apple-macos15.0 Sources/*.swift -o $contents/MacOS/Rozvorot
+swiftc -swift-version 5 -O -parse-as-library -target ${1:-$(uname -m)}-apple-macos15.0 Sources/*.swift -o $contents/MacOS/Rozvorot
 codesign --force --sign - "build/Rozvorot.app"
 echo "Готово: ${PWD}/build/Rozvorot.app"
